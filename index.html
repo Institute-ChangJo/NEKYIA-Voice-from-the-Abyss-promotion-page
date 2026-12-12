@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEKYIA: Voice from the Abyss — 음성 명령형 굴착선 운영 RTS</title>
+<meta name="description" content="굴착선 '임페일러'의 기장이 되어, 목소리로 함대를 지휘하라. 음성 명령형 굴착선 운영 RTS, NEKYIA: Voice from the Abyss.">
+<meta property="og:title" content="NEKYIA: Voice from the Abyss">
+<meta property="og:description" content="굴착선 '임페일러'의 기장이 되어, 목소리로 함대를 지휘하라.">
+<meta property="og:image" content="assets/img/hero-aries.jpg">
+<meta name="theme-color" content="#08090b">
+<link rel="preload" href="assets/fonts/RRRCYBERNETIC.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ========== BOOT OVERLAY ========== -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot__inner">
+    <p class="mono">IMPALER CIC // SYSTEM BOOT</p>
+    <ol class="boot__log" id="bootLog"></ol>
+  </div>
+</div>
+
+<!-- ========== TOP HUD BAR ========== -->
+<header class="topbar">
+  <a class="topbar__mark disp" href="#top">NEKYIA<span class="dim">//VFA</span></a>
+  <nav class="topbar__nav" aria-label="섹션">
+    <a href="#briefing" class="mono">01 BRIEFING</a>
+    <a href="#systems" class="mono">02 SYSTEMS</a>
+    <a href="#knights" class="mono">03 KNIGHTS</a>
+    <a href="#status" class="mono">04 STATUS</a>
+  </nav>
+  <div class="topbar__depth mono" aria-hidden="true">DEPTH <span id="depth">0000</span>M</div>
+</header>
+
+<main id="top">
+
+<!-- ========== 1. HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__copy">
+    <p class="tag mono"><span class="blink">●</span> SIGNAL RECEIVED — IMPALER / CAPTAIN'S SEAT</p>
+    <h1 class="title">
+      <span class="title__main disp" data-text="NEKYIA">NEKYIA</span>
+      <span class="title__sub disp">VOICE FROM THE ABYSS</span>
+    </h1>
+    <div class="hero__lines">
+      <p>굴착선 <b>'임페일러'</b>의 기장이 되어, 목소리로 함대를 지휘하라.</p>
+      <p>열두 기사의 탑승형 기체 <b>'뉴킬로'</b>와 함께,<br>환상과 악몽의 미궁 <b>'나라카'</b>의 끝으로.</p>
+      <p class="muted">과거의 함대가 돌아오지 못한 그곳으로.</p>
+    </div>
+    <p class="hero__genre">음성 명령형 굴착선 운영 RTS</p>
+
+    <div class="voice" aria-label="음성 입력 대기">
+      <div class="voice__head mono"><span>VOICE INPUT</span><span class="accent">STANDBY</span></div>
+      <canvas class="voice__wave" id="wave" width="600" height="56"></canvas>
+      <p class="voice__line"><span id="typed"></span><span class="caret">▌</span></p>
+    </div>
+
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="https://arca.live/" data-link="devlog" target="_blank" rel="noopener">
+        <span>개발 소식 보기 →</span>
+      </a>
+      <a class="btn" href="#briefing"><span>작전 브리핑 ↓</span></a>
+    </div>
+  </div>
+
+  <figure class="hero__visual panel">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="panel__bar mono"><span>FILE // KNIGHT-01</span><span class="accent">ARIES</span></div>
+    <img src="assets/img/hero-aries.jpg" alt="흑백 만화풍으로 그려진 양자리 기사. 붉은 안감의 망토를 두르고 아래에서 올려다본 구도." width="720" height="1080">
+    <figcaption class="mono">REF. ILLUSTRATION — WORK IN PROGRESS</figcaption>
+  </figure>
+
+  <div class="hero__scroll mono" aria-hidden="true">DESCEND ▼</div>
+</section>
+
+<!-- ========== 2. BRIEFING ========== -->
+<section class="section briefing" id="briefing">
+  <header class="sec-head">
+    <span class="sec-head__no disp">01</span>
+    <div>
+      <p class="sec-head__en disp">OPERATION BRIEFING</p>
+      <h2>작전 브리핑</h2>
+    </div>
+  </header>
+
+  <div class="briefing__body">
+    <ol class="brief">
+      <li class="brief__row reveal">
+        <span class="brief__code mono">§1 RIFT</span>
+        <p>세계 곳곳에 균열이 생겼다. <b>마탑</b>이 이를 덮고, 마탑의 <b>12지신</b>이 각 균열을 맡는다.</p>
+      </li>
+      <li class="brief__row reveal">
+        <span class="brief__code mono">§2 UNIT</span>
+        <p>지신 중 하나, <b>&lt;어비스 임페일러&gt;</b>. 환상전환미궁 <b>&lt;나라카&gt;</b>를 전문으로 탐사하는 조직.</p>
+      </li>
+      <li class="brief__row reveal">
+        <span class="brief__code mono">§3 ORDER</span>
+        <p>귀관은 굴착함 임페일러의 기장으로서, 12인의 기사와 함께 미궁 깊은 곳으로 내려간다.</p>
+      </li>
+      <li class="brief__row brief__row--warn reveal">
+        <span class="brief__code mono">§4 TARGET</span>
+        <p>가장 깊은 곳에는 미지의 존재 <b>&lt;그것&gt;</b>이 있다.<br>그곳까지 갔던 과거의 함대는 <span class="redact">돌아오지 못했다</span>.</p>
+      </li>
+    </ol>
+
+    <aside class="gauge panel" aria-label="심도 표시">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="panel__bar mono"><span>NARAKA DEPTH</span><span class="accent">LIVE</span></div>
+      <div class="gauge__track">
+        <div class="gauge__fill" id="gaugeFill"></div>
+        <ul class="gauge__ticks mono">
+          <li>SURFACE</li><li>RIFT</li><li>NARAKA</li><li>???</li>
+        </ul>
+      </div>
+      <p class="gauge__note mono">LAST CONTACT — PREVIOUS FLEET<br><span class="accent">SIGNAL LOST</span></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ========== 3. SYSTEMS ========== -->
+<section class="section systems" id="systems">
+  <header class="sec-head">
+    <span class="sec-head__no disp">02</span>
+    <div>
+      <p class="sec-head__en disp">SYSTEMS OVERVIEW</p>
+      <h2>핵심 특징</h2>
+    </div>
+  </header>
+
+  <div class="cards">
+    <article class="card card--wide reveal">
+      <p class="card__id mono">SYS-01 / VOICE COMMAND</p>
+      <h3>목소리로 지휘하라</h3>
+      <p>기사의 이름을 부르고 명령하면 함대가 움직인다. 반복되는 포메이션도 한 마디로 실행.</p>
+      <p>음성 지휘와 직접 조작을 함께 쓰는, 하드코어한 지휘의 로망.</p>
+      <div class="cmd mono" aria-hidden="true">
+        <span class="cmd__slot">[ CALLSIGN ]</span><span class="cmd__plus">+</span><span class="cmd__slot">[ ORDER ]</span><span class="cmd__arrow">→</span><span class="cmd__ok accent">EXECUTE</span>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <p class="card__id mono">SYS-02 / KNIGHTS × NEWKILO</p>
+      <h3>12인의 기사,<br>12기의 뉴킬로</h3>
+      <p>황도 12궁 모티브의 기사들이 인간형 병기 '뉴킬로'를 타고 싸운다.</p>
+      <p>이름을 부르며 함께 싸우는 동안 쌓이는 유대.</p>
+    </article>
+
+    <article class="card reveal">
+      <p class="card__id mono">SYS-03 / INFRASTRUCTURE</p>
+      <h3>미궁 속에 기지를 세운다</h3>
+      <p>송전탑·배관·신호기로 보급선과 통신망을 직접 깔고 지켜야 한다.</p>
+      <p>신호가 끊기면 유닛은 명령을 받지 못한다. <b>인프라가 곧 생존선.</b></p>
+      <svg class="net" viewBox="0 0 240 60" aria-hidden="true">
+        <g class="net__lines"><line x1="20" y1="30" x2="90" y2="14"/><line x1="90" y1="14" x2="160" y2="40"/><line class="net__cut" x1="160" y1="40" x2="222" y2="22"/></g>
+        <g class="net__nodes"><rect x="14" y="24" width="12" height="12"/><circle cx="90" cy="14" r="5"/><circle cx="160" cy="40" r="5"/><circle class="net__lost" cx="222" cy="22" r="5"/></g>
+      </svg>
+    </article>
+
+    <article class="card card--glitch reveal">
+      <p class="card__id mono">SYS-04 / INFO WARFARE</p>
+      <h3 data-text="믿을 수 없는 화면">믿을 수 없는 화면</h3>
+      <p>정보 공격이 UI와 레이더를 속인다.</p>
+      <p>깊어질수록, 환상이 현실이 된다.</p>
+    </article>
+
+    <article class="card reveal">
+      <p class="card__id mono">SYS-05 / ON BOARD</p>
+      <h3>함 안에서의 하루</h3>
+      <p>전투가 끝나면 임페일러 내부를 걸으며 크루를 만나고, 기사와 면담하고, 잠들기 전 탐사일지를 쓴다.</p>
+    </article>
+
+    <article class="card card--difficulty reveal">
+      <p class="card__id mono">SYS-06 / DIFFICULTY CURVE</p>
+      <h3>깊이 = 난이도</h3>
+      <p>초반은 친절하게. 깊이 내려갈수록, 하드코어하게.</p>
+      <div class="curve" aria-hidden="true">
+        <svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 66 C 70 64, 110 56, 140 36 S 185 6, 200 2"/></svg>
+        <div class="curve__labels mono"><span>SHALLOW</span><span>DEEP</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== 4. KNIGHTS ========== -->
+<section class="section knights" id="knights">
+  <header class="sec-head">
+    <span class="sec-head__no disp">03</span>
+    <div>
+      <p class="sec-head__en disp">PERSONNEL FILE — 12 KNIGHTS</p>
+      <h2>기사 기록</h2>
+    </div>
+  </header>
+  <p class="knights__lead">열두 명의 기사. 열두 기의 뉴킬로. 기록은 순차적으로 해제된다.</p>
+
+  <div class="roster" id="roster"><!-- js에서 생성 --></div>
+  <p class="roster__note mono">* 공개된 일러스트는 개발 중인 시안이며 변경될 수 있습니다.</p>
+</section>
+
+<!-- ========== 5. STATUS ========== -->
+<section class="section status" id="status">
+  <header class="sec-head">
+    <span class="sec-head__no disp">04</span>
+    <div>
+      <p class="sec-head__en disp">DEVELOPMENT STATUS</p>
+      <h2>개발 현황</h2>
+    </div>
+  </header>
+
+  <div class="status__grid">
+    <dl class="spec panel">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="panel__bar mono"><span>PROJECT SPEC</span><span class="accent">v0</span></div>
+      <div><dt class="mono">TITLE</dt><dd>NEKYIA: Voice from the Abyss <span class="muted">(네키아)</span></dd></div>
+      <div><dt class="mono">GENRE</dt><dd>음성 명령형 굴착함 운영 RTS · 디펜스 / 반(半) 오픈월드</dd></div>
+      <div><dt class="mono">KEYWORD</dt><dd>택티컬 × 괴수 × 코즈믹 호러 × 서브컬처</dd></div>
+      <div><dt class="mono">DEV</dt><dd>1인 개발 (Unity) · 일부 리소스 외주</dd></div>
+      <div><dt class="mono">PLATFORM</dt><dd>PC <span class="muted">(스팀 덱 대응 고려 중)</span></dd></div>
+      <div><dt class="mono">FORMERLY</dt><dd>Project N</dd></div>
+    </dl>
+
+    <div class="timeline">
+      <div class="tl-step is-now reveal">
+        <span class="tl-step__dot"></span>
+        <p class="mono tl-step__phase">PHASE 0 — NOW</p>
+        <h3>아이데이션</h3>
+        <p>세계관·시스템 기획, 웹 샌드박스로 메카닉 검증 중.</p>
+      </div>
+      <div class="tl-step reveal">
+        <span class="tl-step__dot"></span>
+        <p class="mono tl-step__phase">PHASE 1 — 2027</p>
+        <h3>프리 프로덕션</h3>
+        <p>2027년 프리 프로덕션 돌입 예정.</p>
+      </div>
+      <div class="tl-step reveal">
+        <span class="tl-step__dot"></span>
+        <p class="mono tl-step__phase">PHASE 2 — TBA</p>
+        <h3>데모 공개</h3>
+        <p>공개 시기 미정.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="subscribe panel reveal">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div>
+      <p class="mono accent">OPEN CHANNEL</p>
+      <h3>미궁으로 내려가는 과정을 기록합니다.</h3>
+      <p class="muted">기획·개발 일지는 아카라이브 개인 채널에 올라옵니다.</p>
+    </div>
+    <a class="btn btn--primary" href="https://arca.live/" data-link="devlog" target="_blank" rel="noopener"><span>개발 채널 구독 →</span></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== 6. FOOTER ========== -->
+<footer class="footer">
+  <div class="footer__top">
+    <p class="footer__title disp">NEKYIA<br><span class="dim">VOICE FROM THE ABYSS</span></p>
+    <ul class="footer__links">
+      <li><a href="https://arca.live/" data-link="devlog" target="_blank" rel="noopener">개발 채널 (아카라이브)</a></li>
+      <li><a href="mailto:contact@example.com" data-link="contact">연락처</a></li>
+    </ul>
+  </div>
+  <p class="footer__last mono">기장님, 어서 명령을—</p>
+  <p class="footer__legal">
+    © 2026 NEKYIA: Voice from the Abyss. All rights reserved.<br>
+    Display type: <a href="https://c-chamchi.github.io/RRR-CYBERNETIC/" target="_blank" rel="noopener">RRR CYBERNETIC</a> by CHAMCHI* (SIL OFL 1.1) · Body type: Pretendard (SIL OFL 1.1)
+  </p>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
