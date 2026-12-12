@@ -5,7 +5,7 @@
 /* ---------- 설정: 여기만 고치면 됩니다 ---------- */
 const CONFIG = {
   links: {
-    devlog: "https://arca.live/",          // TODO: 아카라이브 개인 채널 주소
+    devlog: "https://arca.live/b/creatres", // 아카라이브 개인 채널 (창작연구 채널)
     contact: "mailto:contact@example.com"   // TODO: 연락처
   },
   // open: true 인 기사만 일러스트·퍼스널 컬러로 공개
