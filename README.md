@@ -33,5 +33,4 @@ Settings → Pages → Branch를 `main` / `(root)`로 지정하면 GitHub Pages�
 ## 폰트 (모두 SIL OFL 1.1)
 - [RRR CYBERNETIC](https://c-chamchi.github.io/RRR-CYBERNETIC/) © 2026 CHAMCHI* — 로고·디스플레이
 - Barlow Condensed (Google Fonts) — HUD 라벨
-- Noto Serif KR 900 (Google Fonts) — 섹션 타이틀
-- Pretendard (jsDelivr) — 본문
+- Pretendard (jsDelivr) — 한글 본문·제목
