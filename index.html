@@ -13,6 +13,7 @@
 <link rel="preload" href="assets/fonts/RRRCYBERNETIC.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/fx.css">
 </head>
 <body>
 
@@ -41,11 +42,23 @@
 <!-- ========== 1. HERO ========== -->
 <section class="hero" id="hero">
   <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__fx" aria-hidden="true">
+    <span class="slash slash--a"></span>
+    <span class="slash slash--b"></span>
+    <span class="slash slash--c"></span>
+    <span class="tone tone--hero"></span>
+    <span class="dither dither--hero"></span>
+    <svg class="rings" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="78" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="54"/><path d="M100 0v200M0 100h200"/></svg>
+    <svg class="tri tri--a" viewBox="0 0 100 100"><polygon points="50,4 96,92 4,92"/></svg>
+    <svg class="tri tri--b" viewBox="0 0 100 100"><polygon points="50,4 96,92 4,92"/></svg>
+    <span class="plus plus--a">+</span><span class="plus plus--b">+</span><span class="plus plus--c">×</span>
+    <span class="hatch hatch--hero"></span>
+  </div>
   <div class="hero__copy">
     <p class="tag mono"><span class="blink">●</span> SIGNAL RECEIVED — IMPALER / CAPTAIN'S SEAT</p>
     <h1 class="title">
       <span class="title__main disp" data-text="NEKYIA">NEKYIA</span>
-      <span class="title__sub disp">VOICE FROM THE ABYSS</span>
+      <span class="title__sub disp"><span>VOICE FROM THE ABYSS</span></span>
     </h1>
     <div class="hero__lines">
       <p>굴착선 <b>'임페일러'</b>의 기장이 되어, 목소리로 함대를 지휘하라.</p>
@@ -68,23 +81,31 @@
     </div>
   </div>
 
+  <div class="hero__stage">
+  <div class="speed" aria-hidden="true"></div>
+  <span class="burst" aria-hidden="true"></span>
   <figure class="hero__visual panel">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
     <div class="panel__bar mono"><span>FILE // KNIGHT-01</span><span class="accent">ARIES</span></div>
     <img src="assets/img/hero-aries.jpg" alt="흑백 만화풍으로 그려진 양자리 기사. 붉은 안감의 망토를 두르고 아래에서 올려다본 구도." width="720" height="1080">
     <figcaption class="mono">REF. ILLUSTRATION — WORK IN PROGRESS</figcaption>
   </figure>
+  <p class="sticker" aria-hidden="true"><span class="disp">CAPTAIN,</span><span class="disp">YOUR ORDER.</span></p>
+  </div>
 
   <div class="hero__scroll mono" aria-hidden="true">DESCEND ▼</div>
 </section>
 
+
+<div class="tape tape--amber" aria-hidden="true"><div class="tape__track disp">DESCENDING INTO NARAKA ◆ VOICE FROM THE ABYSS ◆ DESCENDING INTO NARAKA ◆ VOICE FROM THE ABYSS ◆ DESCENDING INTO NARAKA ◆ VOICE FROM THE ABYSS ◆ DESCENDING INTO NARAKA ◆ VOICE FROM THE ABYSS ◆ DESCENDING INTO NARAKA ◆ VOICE FROM THE ABYSS ◆ DESCENDING INTO NARAKA ◆ VOICE FROM THE ABYSS ◆ DESCENDING INTO NARAKA ◆ VOICE FROM THE ABYSS ◆ DESCENDING INTO NARAKA ◆ VOICE FROM THE ABYSS ◆ </div></div>
 <!-- ========== 2. BRIEFING ========== -->
 <section class="section briefing" id="briefing">
+  <div class="sec-fx sec-fx--briefing" aria-hidden="true"><span class="sec-fx__slash"></span><span class="sec-fx__tone"></span><span class="sec-fx__dither"></span></div>
   <header class="sec-head">
     <span class="sec-head__no disp">01</span>
     <div>
       <p class="sec-head__en disp">OPERATION BRIEFING</p>
-      <h2>작전 브리핑</h2>
+      <h2><span>작전 브리핑</span></h2>
     </div>
   </header>
 
@@ -122,13 +143,16 @@
   </div>
 </section>
 
+
+<div class="tape tape--black" aria-hidden="true"><div class="tape__track disp">SIGNAL INTEGRITY UNSTABLE ◆ DO NOT TRUST THE SCREEN ◆ SIGNAL INTEGRITY UNSTABLE ◆ DO NOT TRUST THE SCREEN ◆ SIGNAL INTEGRITY UNSTABLE ◆ DO NOT TRUST THE SCREEN ◆ SIGNAL INTEGRITY UNSTABLE ◆ DO NOT TRUST THE SCREEN ◆ SIGNAL INTEGRITY UNSTABLE ◆ DO NOT TRUST THE SCREEN ◆ SIGNAL INTEGRITY UNSTABLE ◆ DO NOT TRUST THE SCREEN ◆ SIGNAL INTEGRITY UNSTABLE ◆ DO NOT TRUST THE SCREEN ◆ SIGNAL INTEGRITY UNSTABLE ◆ DO NOT TRUST THE SCREEN ◆ </div></div>
 <!-- ========== 3. SYSTEMS ========== -->
 <section class="section systems" id="systems">
+  <div class="sec-fx sec-fx--systems" aria-hidden="true"><span class="sec-fx__slash"></span><span class="sec-fx__tone"></span><span class="sec-fx__dither"></span></div>
   <header class="sec-head">
     <span class="sec-head__no disp">02</span>
     <div>
       <p class="sec-head__en disp">SYSTEMS OVERVIEW</p>
-      <h2>핵심 특징</h2>
+      <h2><span>핵심 특징</span></h2>
     </div>
   </header>
 
@@ -186,28 +210,35 @@
   </div>
 </section>
 
+
+<div class="tape tape--red" aria-hidden="true"><div class="tape__track disp">12 KNIGHTS ◆ 12 NEWKILO ◆ CALL THEIR NAMES ◆ 12 KNIGHTS ◆ 12 NEWKILO ◆ CALL THEIR NAMES ◆ 12 KNIGHTS ◆ 12 NEWKILO ◆ CALL THEIR NAMES ◆ 12 KNIGHTS ◆ 12 NEWKILO ◆ CALL THEIR NAMES ◆ 12 KNIGHTS ◆ 12 NEWKILO ◆ CALL THEIR NAMES ◆ 12 KNIGHTS ◆ 12 NEWKILO ◆ CALL THEIR NAMES ◆ 12 KNIGHTS ◆ 12 NEWKILO ◆ CALL THEIR NAMES ◆ 12 KNIGHTS ◆ 12 NEWKILO ◆ CALL THEIR NAMES ◆ </div></div>
 <!-- ========== 4. KNIGHTS ========== -->
 <section class="section knights" id="knights">
+  <div class="sec-fx sec-fx--knights" aria-hidden="true"><span class="sec-fx__slash"></span><span class="sec-fx__tone"></span><span class="sec-fx__dither"></span></div>
   <header class="sec-head">
     <span class="sec-head__no disp">03</span>
     <div>
       <p class="sec-head__en disp">PERSONNEL FILE — 12 KNIGHTS</p>
-      <h2>기사 기록</h2>
+      <h2><span>기사 기록</span></h2>
     </div>
   </header>
   <p class="knights__lead">열두 명의 기사. 열두 기의 뉴킬로. 기록은 순차적으로 해제된다.</p>
 
+  <div class="wheel" aria-hidden="true"></div>
   <div class="roster" id="roster"><!-- js에서 생성 --></div>
   <p class="roster__note mono">* 공개된 일러스트는 개발 중인 시안이며 변경될 수 있습니다.</p>
 </section>
 
+
+<div class="tape tape--amber tape--rev" aria-hidden="true"><div class="tape__track disp">NOW IN IDEATION ◆ PRE-PRODUCTION 2027 ◆ NOW IN IDEATION ◆ PRE-PRODUCTION 2027 ◆ NOW IN IDEATION ◆ PRE-PRODUCTION 2027 ◆ NOW IN IDEATION ◆ PRE-PRODUCTION 2027 ◆ NOW IN IDEATION ◆ PRE-PRODUCTION 2027 ◆ NOW IN IDEATION ◆ PRE-PRODUCTION 2027 ◆ NOW IN IDEATION ◆ PRE-PRODUCTION 2027 ◆ NOW IN IDEATION ◆ PRE-PRODUCTION 2027 ◆ </div></div>
 <!-- ========== 5. STATUS ========== -->
 <section class="section status" id="status">
+  <div class="sec-fx sec-fx--status" aria-hidden="true"><span class="sec-fx__slash"></span><span class="sec-fx__tone"></span><span class="sec-fx__dither"></span></div>
   <header class="sec-head">
     <span class="sec-head__no disp">04</span>
     <div>
       <p class="sec-head__en disp">DEVELOPMENT STATUS</p>
-      <h2>개발 현황</h2>
+      <h2><span>개발 현황</span></h2>
     </div>
   </header>
 
@@ -260,6 +291,7 @@
 
 <!-- ========== 6. FOOTER ========== -->
 <footer class="footer">
+  <div class="footer__giant disp" aria-hidden="true">NEKYIA</div>
   <div class="footer__top">
     <p class="footer__title disp">NEKYIA<br><span class="dim">VOICE FROM THE ABYSS</span></p>
     <ul class="footer__links">
