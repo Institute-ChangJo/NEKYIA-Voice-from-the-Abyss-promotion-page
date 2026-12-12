@@ -27,7 +27,7 @@
   --ink-2: #d9a68a;
   --ink-3: #8a5640;
 
-  --f-disp: "RRR CYBERNETIC", "Barlow Condensed", sans-serif;
+  --f-disp: "RRR CYBERNETIC", "Barlow Condensed", "Pretendard", sans-serif;
   --f-cond: "Barlow Condensed", "Arial Narrow", "Pretendard", sans-serif;
   --f-body: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
@@ -552,4 +552,58 @@ main { overflow-x: clip; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
   .boot { display: none; }
+}
+
+/* =========================================================
+   RRR CYBERNETIC 확장 적용 — 14px 이상의 HUD 라벨·번호·수치
+   (폭이 글자당 약 1.5em이라 긴 문구는 크기를 줄이고 줄바꿈 허용)
+   ========================================================= */
+.tc__no { font-family: var(--f-disp); font-weight: 400; letter-spacing: 0; font-size: clamp(52px, 7.4vw, 96px); line-height: .9; }
+.tc__en { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: clamp(11px, 1.15vw, 15px); line-height: 1.5; }
+.pill--line { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: clamp(10px, 1vw, 13px); line-height: 1.6; flex-wrap: wrap; }
+.statusbar { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 12px; }
+.statusbar span, .statusbar b { padding: 6px 9px 5px; }
+.statusbar span, .statusbar b { white-space: nowrap; }
+@media (max-width: 560px) { .statusbar { font-size: 10px; } }
+
+.tabs a { font-family: var(--f-disp); font-weight: 400; font-size: 12px; letter-spacing: .04em; white-space: nowrap; }
+.tabs a b { font-weight: 400; }
+.brand, .readout { flex: none; }
+.tabs a b { font-family: var(--f-cond); font-weight: 700; font-size: 14px; }
+@media (max-width: 1240px) { .tabs { display: none; } .readout { margin-left: auto; } }
+
+.boot__head .cond { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; }
+.boot__head .pill { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 14px; }
+.alert__big { font-family: var(--f-disp); font-weight: 400; letter-spacing: .02em; font-size: clamp(28px, 6.4vw, 92px); line-height: 1.05; }
+.alert__hexes span { font-family: var(--f-disp); font-weight: 400; font-size: 11px; letter-spacing: 0; }
+
+.console::before { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 12px; }
+.layer__id { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: clamp(11px, .95vw, 13px); line-height: 1.6; }
+.console__layers .lt b { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 14px; line-height: 1.4; }
+#exec { font-family: var(--f-disp); font-weight: 400; letter-spacing: .06em; font-size: 15px; }
+.log li b { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; }
+
+.step::before { font-family: var(--f-disp); font-weight: 400; font-size: 26px; }
+.step b { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 13px; }
+.radar__read b, .scan__num { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; }
+.scan__tags li { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 13px; }
+.scan__tags small { font-family: var(--f-cond); font-weight: 600; letter-spacing: .08em; }
+.radar__lbl, .lost, .readout2, .kfile__deny .pill { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; }
+.lost { font-size: 16px; }
+.kfile__deny .pill { font-size: clamp(13px, 1.3vw, 16px); white-space: nowrap; }
+.readout2 { font-size: 13px; }
+
+.dial .hub text { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 13px; }
+.kfile__meta b { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: clamp(16px, 1.7vw, 22px); }
+
+.phase__steps .pill { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 12px; }
+.spec__head b { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: clamp(16px, 1.8vw, 22px); }
+.ext__head .cond { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 13px; }
+.spec dt { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 11px; padding-top: 6px; }
+.bar b { font-family: var(--f-disp); font-weight: 400; letter-spacing: .04em; font-size: 11px; }
+
+@media (max-width: 560px) {
+  .tc { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .console__layers .lt b { font-size: 12px; }
+  .alert__big { font-size: 26px; }
 }
